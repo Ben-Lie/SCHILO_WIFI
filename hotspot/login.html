@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<title>SCHILO WIFI ZONE</title>
+<meta charset="UTF-8">
+<meta http-equiv="pragma" content="no-cache">
+<meta http-equiv="expires" content="-1">
+<meta name="theme-color" content="#0f6b4f">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script src="app.js"></script>
+</head>
+<body>
+
+$(if chap-id)
+<form name="sendin" action="$(link-login-only)" method="post" style="display:none">
+  <input type="hidden" name="username">
+  <input type="hidden" name="password">
+  <input type="hidden" name="dst" value="$(link-orig)">
+  <input type="hidden" name="popup" value="true">
+</form>
+<script src="md5.js"></script>
+<script>
+  function doLogin() {
+    document.sendin.username.value = document.login.username.value;
+    document.sendin.password.value = hexMD5('$(chap-id)' + document.login.password.value + '$(chap-challenge)');
+    document.sendin.submit();
+    return false;
+  }
+</script>
+$(endif)
+
+<div class="topload" id="topload"></div>
+<header class="topbar">
+  <div class="mark"><svg class="wifi" width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="s1" d="M9 17l3 3 3-3a4.237 4.237 0 0 0-6 0z"/><path class="s2" d="M5 13l2 2a7.074 7.074 0 0 1 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/><path class="s3" d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9z"/></svg></div>
+  <h1 class="brand-name" id="brand-name">SCHILO WIFI ZONE</h1>
+  <p class="brand-tag" id="brand-tag"></p>
+</header>
+
+<div class="wrap">
+
+  <section class="card rv login-hero" id="login-card">
+    <h2 class="card-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 7 9.6 8.4l2.6 2.6H2v2h10.2l-2.6 2.6L11 17l5-5-5-5zm9 12h-8v2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-8v2h8v14z"/></svg> Connexion</h2>
+    <p class="lead-text">Saisissez l'identifiant et le mot de passe inscrits sur votre ticket.</p>
+
+    $(if error)
+    <div class="alert" id="server-error"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg><div>$(error)</div></div>
+    $(endif)
+
+    <form autocomplete="off" name="login" action="$(link-login-only)" method="post" onsubmit="return submitLogin()">
+      <input type="hidden" name="dst" value="$(link-orig)">
+      <input type="hidden" name="popup" value="true">
+
+      <label for="username">Identifiant</label>
+      <div class="field">
+        <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></span>
+        <input class="input" id="username" name="username" type="text" value="$(username)" placeholder="Identifiant du ticket"
+               autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false">
+      </div>
+
+      <label for="password">Mot de passe</label>
+      <div class="field">
+        <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg></span>
+        <input class="input" id="password" name="password" type="password" placeholder="Mot de passe du ticket"
+               autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false">
+        <button type="button" class="eye" id="eye" onclick="togglePass()" aria-label="Afficher le mot de passe"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg></button>
+      </div>
+
+      <button class="btn btn-primary" type="submit" id="submit-btn">Se connecter</button>
+      <p class="hint-small" id="form-hint"></p>
+    </form>
+  </section>
+
+  <div class="notice rv d1" id="notices">
+    <div class="head"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 11v2h4v-2h-4zm-2 6.61c.96.71 2.21 1.65 3.2 2.39.4-.53.8-1.07 1.2-1.6-.99-.74-2.24-1.68-3.2-2.4-.4.54-.8 1.08-1.2 1.61zM20.4 5.6c-.4-.53-.8-1.07-1.2-1.6-.99.74-2.24 1.68-3.2 2.4.4.53.8 1.07 1.2 1.6.96-.72 2.21-1.65 3.2-2.4zM4 9c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h1v4h2v-4h1l5 3V6L8 9H4zm11.5 3c0-1.33-.58-2.53-1.5-3.35v6.69c.92-.81 1.5-2.01 1.5-3.34z"/></svg> Informations</div>
+    <ul id="notices-list"></ul>
+  </div>
+
+  <section class="card rv d2" id="plans-card">
+    <h2 class="card-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m1 9 2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8 3 3 3-3a4.237 4.237 0 0 0-6 0zm-4-4 2 2a7.074 7.074 0 0 1 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg> Nos tarifs</h2>
+    <table class="tariffs">
+      <thead><tr><th>Forfait</th><th>Validité</th><th class="p">Prix</th></tr></thead>
+      <tbody id="plans"></tbody>
+    </table>
+  </section>
+
+  <section class="card rv d3" id="info-card">
+    <h2 class="card-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg> <span id="info-title">Infos pratiques</span></h2>
+    <ul class="info-list" id="info-list"></ul>
+  </section>
+
+  <footer class="foot">&copy; <span id="foot-year"></span> <span class="js-name">SCHILO WIFI ZONE</span></footer>
+</div>
+
+<script>
+  VB.page("Connexion");
+
+  var username = document.getElementById("username");
+  var password = document.getElementById("password");
+  var hintEl = document.getElementById("form-hint");
+  var EYE_ON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>';
+  var EYE_OFF = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46A11.804 11.804 0 0 0 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78 3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/></svg>';
+
+  function togglePass() {
+    var show = password.type === "password";
+    password.type = show ? "text" : "password";
+    document.getElementById("eye").innerHTML = show ? EYE_OFF : EYE_ON;
+    password.focus();
+  }
+
+  function flag(el, msg) {
+    el.className = "input";
+    void el.offsetWidth;
+    el.className = "input bad";
+    hintEl.innerHTML = msg;
+    el.focus();
+    setTimeout(function () { el.className = "input"; }, 1800);
+  }
+
+  function submitLogin() {
+    username.value = username.value.replace(/^\s+|\s+$/g, "");
+    if (!username.value) { flag(username, "Saisissez l'identifiant du ticket."); return false; }
+    if (!password.value) { flag(password, "Saisissez le mot de passe du ticket."); return false; }
+    hintEl.innerHTML = "";
+    var btn = document.getElementById("submit-btn");
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spin"></span> Connexion en cours...';
+    VB.addClass(document.getElementById("topload"), "on");
+    if (typeof doLogin === "function") return doLogin();
+    return true;
+  }
+
+  // Erreur renvoyée par le routeur : la carte tremble pour attirer l'attention
+  if (document.getElementById("server-error")) {
+    setTimeout(function () { VB.addClass(document.getElementById("login-card"), "shake"); }, 450);
+  }
+
+  // Réinitialise le bouton si l'utilisateur revient en arrière
+  window.onpageshow = function () {
+    var btn = document.getElementById("submit-btn");
+    if (btn.disabled) { btn.disabled = false; btn.innerHTML = "Se connecter"; }
+    VB.delClass(document.getElementById("topload"), "on");
+  };
+
+  if (username.value) password.focus(); else username.focus();
+</script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<title>SCHILO WIFI ZONE</title>
+$(if refresh-timeout)
+<meta http-equiv="refresh" content="$(refresh-timeout-secs)">
+$(endif)
+<meta charset="UTF-8">
+<meta http-equiv="pragma" content="no-cache">
+<meta http-equiv="expires" content="-1">
+<meta name="theme-color" content="#0f6b4f">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script>
+$(if advert-pending == 'yes')
+  var popup = '';
+  function focusAdvert() { if (window.focus) popup.focus(); }
+  function openAdvert() {
+    popup = open('$(link-advert)', 'hotspot_advert', '');
+    setTimeout(focusAdvert, 1000);
+  }
+$(endif)
+  function openLogout() {
+    if (window.name != 'hotspot_status') return true;
+    open('$(link-logout)', 'hotspot_logout', 'toolbar=0,location=0,directories=0,status=0,menubars=0,resizable=1,width=360,height=600');
+    window.close();
+    return false;
+  }
+</script>
+</head>
+<body $(if advert-pending == 'yes') onload="openAdvert()" $(endif)>
+<div class="topload" id="topload"></div>
+<header class="topbar">
+  <div class="mark"><svg class="wifi" width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="s1" d="M9 17l3 3 3-3a4.237 4.237 0 0 0-6 0z"/><path class="s2" d="M5 13l2 2a7.074 7.074 0 0 1 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/><path class="s3" d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9z"/></svg></div>
+  <h1 class="brand-name" id="brand-name">SCHILO WIFI ZONE</h1>
+  <p class="brand-tag" id="brand-tag"></p>
+</header>
+<div class="wrap">
+  <section class="card rv">
+    <div class="state">
+      <div class="badge live"><svg class="wifi" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="s1" d="M9 17l3 3 3-3a4.237 4.237 0 0 0-6 0z"/><path class="s2" d="M5 13l2 2a7.074 7.074 0 0 1 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/><path class="s3" d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9z"/></svg></div>
+      <h2>Vous êtes en ligne</h2>
+      $(if login-by != 'mac')
+      <div class="chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg> $(username)</div>
+      $(endif)
+    </div>
+
+    $(if session-time-left)
+    <div class="timer rv d1" id="timer" data-left="$(session-time-left)">
+      <div class="t-lbl"><span class="live-dot"></span> Temps restant</div>
+      <div class="raw" id="timer-raw">$(session-time-left)</div>
+      <div class="segs hidden" id="segs"></div>
+    </div>
+    $(endif)
+
+    <table class="kv rv d2">
+      $(if remain-bytes-total)
+      <tr class="hl"><td>Données restantes</td><td data-bytes="$(remain-bytes-total-nice)">$(remain-bytes-total-nice)</td></tr>
+      $(endif)
+      <tr><td>Connecté depuis</td><td id="uptime" data-live="1">$(uptime)</td></tr>
+      <tr><td>Téléchargé</td><td data-bytes="$(bytes-out-nice)">$(bytes-out-nice)</td></tr>
+      <tr><td>Envoyé</td><td data-bytes="$(bytes-in-nice)">$(bytes-in-nice)</td></tr>
+      <tr><td>Adresse IP</td><td>$(ip)</td></tr>
+      <tr><td>Adresse MAC</td><td>$(mac)</td></tr>
+      $(if blocked == 'yes')
+      <tr><td>Statut</td><td><a href="$(link-advert)" target="hotspot_advert">Publicité requise</a></td></tr>
+      $(endif)
+    </table>
+
+    $(if login-by-mac != 'yes')
+    <form action="$(link-logout)" name="logout" onsubmit="return askLogout()">
+      <button class="btn btn-danger rv d3" type="submit" id="logout-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m17 7-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg> <span id="logout-txt">Se déconnecter</span><span class="bar"></span></button>
+    </form>
+    <p class="hint-small" id="logout-hint"></p>
+    $(endif)
+  </section>
+  <footer class="foot">&copy; <span id="foot-year"></span> <span class="js-name">SCHILO WIFI ZONE</span></footer>
+</div>
+<script>
+  VB.page("Statut");
+  VB.countdown("timer");
+  VB.uptime("uptime");
+
+  // Déconnexion en deux temps pour éviter les clics accidentels
+  var armed = false, disarmTimer = null;
+  function askLogout() {
+    var btn = document.getElementById("logout-btn");
+    var txt = document.getElementById("logout-txt");
+    var hint = document.getElementById("logout-hint");
+    if (!armed) {
+      armed = true;
+      VB.addClass(btn, "armed");
+      txt.innerHTML = "Appuyez encore pour confirmer";
+      hint.innerHTML = "Vous devrez saisir à nouveau votre ticket pour vous reconnecter.";
+      disarmTimer = setTimeout(function () {
+        armed = false;
+        VB.delClass(btn, "armed");
+        txt.innerHTML = "Se déconnecter";
+        hint.innerHTML = "";
+      }, 4000);
+      return false;
+    }
+    clearTimeout(disarmTimer);
+    txt.innerHTML = "Déconnexion...";
+    return openLogout();
+  }
+</script>
+</body>
+</html>

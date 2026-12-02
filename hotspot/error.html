@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<title>SCHILO WIFI ZONE</title>
+<meta charset="UTF-8">
+<meta http-equiv="pragma" content="no-cache">
+<meta http-equiv="expires" content="-1">
+<meta name="theme-color" content="#0f6b4f">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script src="app.js"></script>
+</head>
+<body>
+<div class="topload" id="topload"></div>
+<header class="topbar">
+  <div class="mark"><svg class="wifi" width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="s1" d="M9 17l3 3 3-3a4.237 4.237 0 0 0-6 0z"/><path class="s2" d="M5 13l2 2a7.074 7.074 0 0 1 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/><path class="s3" d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9z"/></svg></div>
+  <h1 class="brand-name" id="brand-name">SCHILO WIFI ZONE</h1>
+  <p class="brand-tag" id="brand-tag"></p>
+</header>
+<div class="wrap">
+  <section class="card rv">
+    <div class="state">
+      <div class="badge bad"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg></div>
+      <h2>Une erreur est survenue</h2>
+      <p>Pas d'inquiétude, réessayez dans un instant.</p>
+    </div>
+    <div class="alert"><div>$(error)</div></div>
+    <a class="btn btn-primary" href="$(link-login)"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 7 9.6 8.4l2.6 2.6H2v2h10.2l-2.6 2.6L11 17l5-5-5-5zm9 12h-8v2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-8v2h8v14z"/></svg> Retour à la connexion</a>
+  </section>
+
+  <section class="card rv d4" id="info-card">
+    <h2 class="card-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg> <span id="info-title">Infos pratiques</span></h2>
+    <ul class="info-list" id="info-list"></ul>
+  </section>
+
+  <footer class="foot">&copy; <span id="foot-year"></span> <span class="js-name">SCHILO WIFI ZONE</span></footer>
+</div>
+<script>
+  VB.page("Erreur");
+  var it = document.getElementById("info-title");
+  if (it) it.innerHTML = "Besoin d'aide&nbsp;?";
+</script>
+</body>
+</html>

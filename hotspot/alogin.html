@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<title>SCHILO WIFI ZONE</title>
+<meta http-equiv="refresh" content="2; url=$(link-redirect)">
+<meta charset="UTF-8">
+<meta http-equiv="pragma" content="no-cache">
+<meta http-equiv="expires" content="-1">
+<meta name="theme-color" content="#0f6b4f">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script>
+  function startClock() {
+    $(if popup == 'true')
+    open('$(link-status)', 'hotspot_status', 'toolbar=0,location=0,directories=0,status=0,menubars=0,resizable=1,width=360,height=600');
+    $(endif)
+    setTimeout(function () { location.href = './success.html'; }, 1200);
+  }
+</script>
+</head>
+<body onload="startClock()">
+<div class="topload" id="topload"></div>
+<header class="topbar">
+  <div class="mark"><svg class="wifi" width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="s1" d="M9 17l3 3 3-3a4.237 4.237 0 0 0-6 0z"/><path class="s2" d="M5 13l2 2a7.074 7.074 0 0 1 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/><path class="s3" d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9z"/></svg></div>
+  <h1 class="brand-name" id="brand-name">SCHILO WIFI ZONE</h1>
+  <p class="brand-tag" id="brand-tag"></p>
+</header>
+<div class="wrap">
+  <section class="card rv">
+    <div class="state">
+      <div class="badge"><svg class="check-draw" width="36" height="36" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-15"/></svg></div>
+      <h2>Connexion réussie</h2>
+      <p>Préparation de votre accès...</p>
+    </div>
+    <p class="center-msg">Rien ne se passe&nbsp;? <a href="./success.html">Continuer</a></p>
+  </section>
+  <footer class="foot">&copy; <span id="foot-year"></span> <span class="js-name">SCHILO WIFI ZONE</span></footer>
+</div>
+<script>VB.page("Connecté");</script>
+</body>
+</html>
